@@ -1,0 +1,238 @@
+index.html
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hafli & Keiko — Intimate Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6f2;
+    --accent:#8b5e3c;
+    --muted:#6b5a4a;
+    --shadow: rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Libre Baskerville", Georgia, serif;
+    background:var(--paper);
+    color:var(--muted);
+    -webkit-font-smoothing:antialiased;
+    padding:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .card{
+    width:100%;
+    max-width:900px;
+    background:linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.98) 100%);
+    border-radius:14px;
+    box-shadow: 0 12px 40px var(--shadow);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+  }
+
+  /* LEFT: hero image + intro */
+  .hero{
+    padding:46px;
+    background:linear-gradient(180deg, rgba(255,250,246,0.6), rgba(255,255,255,0.6));
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:14px;
+  }
+  .hero h1{
+    margin:0;
+    font-family:"Playfair Display", serif;
+    font-size:34px;
+    color:var(--accent);
+    letter-spacing:0.6px;
+  }
+  .hero h3{
+    margin:0;
+    color:var(--muted);
+    font-weight:400;
+    font-size:16px;
+  }
+  .hero p.lead{
+    margin-top:8px;
+    color:#5c4a3f;
+    font-size:15px;
+    line-height:1.4;
+  }
+  .photo{
+    margin-top:18px;
+    width:100%;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+  .photo img{ display:block; width:100%; height:auto; }
+
+  /* RIGHT: details + rsvp + audio */
+  .side{
+    padding:30px;
+    background:rgba(250,244,240,0.8);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .title { text-transform:uppercase; font-size:12px; color:var(--muted); letter-spacing:1px; font-weight:700; }
+  .details{
+    margin-top:6px;
+    font-size:15px;
+    color:#4f3e36;
+    line-height:1.5;
+  }
+  .details strong{ color:var(--accent); display:inline-block; width:86px; }
+  .contact{ font-size:14px; color:var(--muted); margin-top:8px; }
+
+  .rsvp{
+    margin-top:6px;
+    display:flex;
+    gap:8px;
+    flex-direction:column;
+  }
+  .rsvp input, .rsvp textarea{
+    padding:10px 12px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); font-size:14px;
+  }
+  .btn{
+    background:linear-gradient(90deg,var(--accent),#b07a57); color:white; padding:10px 14px; border-radius:8px; border:0; font-weight:700; cursor:pointer;
+  }
+
+  /* audio controls */
+  .audio-wrap{ display:flex; gap:10px; align-items:center; justify-content:flex-end; }
+  .audio-button{
+    border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:8px; background:#fff; cursor:pointer;
+  }
+  .small{ font-size:13px; color:var(--muted); }
+
+  footer{ text-align:center; padding:12px; font-size:13px; color:#7a6a5d; }
+
+  @media (max-width:880px){
+    .card{ grid-template-columns:1fr; max-width:760px}
+    .hero{ padding:28px }
+    .side{ padding:20px }
+  }
+</style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="inviteTitle">
+    <section class="hero" aria-hidden="false">
+      <h1 id="inviteTitle">Hafli &amp; Keiko</h1>
+      <h3>Intimate Wedding</h3>
+      <p class="lead">Dengan penuh rasa syukur dan bahagia, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada pernikahan kami.</p>
+
+      <div class="photo" aria-hidden="false">
+        <!-- GANTI src jika nama file / lokasi gambarmu berbeda.
+             Jika kamu taruh file gambar di folder yang sama dengan HTML, cukup pakai nama file di sini. -->
+        <img id="heroImg" src="A_semi-realistic_digital_illustration_depicts_a_ne.png" alt="Ilustrasi Romantis Hafli & Keiko">
+      </div>
+      <p style="margin-top:12px;color: #6b5a4a; font-size:14px;">📅 17 Agustus 2025 • 📍 Saint Regis</p>
+    </section>
+
+    <aside class="side" aria-label="Detail acara dan konfirmasi">
+      <div>
+        <div class="title">Detail Acara</div>
+        <div class="details" style="margin-top:8px;">
+          <div><strong>Tanggal</strong> 17 Agustus 2025</div>
+          <div><strong>Tempat</strong> Saint Regis</div>
+          <div><strong>Waktu</strong> Akan diberitahukan</div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div class="title">Kontak</div>
+          <div class="contact">
+            Telepon: 08776702667<br>
+            Email: <a href="mailto:rachvanhaf@gmail.com">rachvanhaf@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="title">Konfirmasi Kehadiran</div>
+            <div class="small" style="margin-top:6px;">Kirimkan konfirmasi melalui email atau WA.</div>
+          </div>
+
+          <div class="audio-wrap" aria-hidden="false">
+            <div class="small">Musik latar</div>
+            <button id="audioToggle" class="audio-button" aria-pressed="false" title="Play / Pause musik">▶️ Play</button>
+          </div>
+        </div>
+
+        <form id="rsvpForm" class="rsvp" onsubmit="submitRSVP(event)" style="margin-top:12px;">
+          <input type="text" id="rsvpName" placeholder="Nama lengkap (tamu)" required>
+          <input type="email" id="rsvpEmail" placeholder="Email (opsional)">
+          <textarea id="rsvpMsg" rows="2" placeholder="Pesan / Doa untuk kami (opsional)"></textarea>
+          <button class="btn" type="submit">Kirim Konfirmasi</button>
+        </form>
+
+        <p class="small" style="margin-top:10px">Atau kirim via WhatsApp: <a id="waLink" href="https://wa.me/628776702667?text=Assalamualaikum%20saya%20konfirmasi%20kehadiran%20untuk%20undangan%20Hafli%20%26%20Keiko" target="_blank" rel="noopener">Kirim pesan</a></p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Dengan segala kerendahan hati — Hafli &amp; Keiko</footer>
+
+  <!-- AUDIO: royalty-free wedding instrumental (Pixabay). 
+       Autoplay often diblokir oleh browser — tombol Play digunakan untuk kontrol. -->
+  <audio id="bgAudio" loop preload="none" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_b4cbbe79f4.mp3?filename=wedding-piano-112199.mp3"></audio>
+
+<script>
+  // Set up basic dynamic text (jika mau diganti nantinya)
+  // const CONFIG = { bride: "Hafli", groom: "Keiko" };
+
+  // AUDIO CONTROL
+  const audio = document.getElementById('bgAudio');
+  const btn = document.getElementById('audioToggle');
+  function setUI(isPlaying){
+    btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    btn.textContent = isPlaying ? '⏸️ Pause' : '▶️ Play';
+  }
+  setUI(false);
+
+  btn.addEventListener('click', async ()=>{
+    if (audio.paused){
+      try{
+        await audio.play();
+        setUI(true);
+      }catch(e){
+        alert('Browser memblokir autoplay. Sentuh layar lalu tekan Play.');
+      }
+    } else {
+      audio.pause();
+      setUI(false);
+    }
+  });
+
+  // Simple RSVP: opens mail client with prefilled message — ganti targetEmail di bawah jika perlu
+  function submitRSVP(e){
+    e.preventDefault();
+    const name = document.getElementById('rsvpName').value.trim();
+    if (!name) { alert('Mohon isi nama.'); return; }
+    const email = document.getElementById('rsvpEmail').value.trim();
+    const msg = document.getElementById('rsvpMsg').value.trim();
+    const subject = encodeURIComponent(`RSVP: ${name} untuk Hafli & Keiko`);
+    const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\nPesan: ${msg}`);
+    const targetEmail = "rachvanhaf@gmail.com"; // email tujuan (sudah sesuai data kamu)
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+  }
+
+  // Improve mobile autoplay chance: try play after first user interaction
+  const tryPlayOnFirstInteraction = () => {
+    document.removeEventListener('pointerdown', tryPlayOnFirstInteraction);
+    audio.play().then(()=> setUI(true)).catch(()=> setUI(false));
+  };
+  document.addEventListener('pointerdown', tryPlayOnFirstInteraction, {once:true});
+</script>
+</body>
+</html>
